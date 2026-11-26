@@ -20,6 +20,10 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(text)
+    with open("/output/entry.txt", encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == text, "round-trip check: what was written must be the letter"
+    print(text)
 
 
 if __name__ == "__main__":
